@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dusk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#171215">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="心屿">
+  <meta name="description" content="心屿 · 关于她的私人档案馆：她的爱好、性格、纪念日与你们之间的回忆，只保存在本机。">
+  <title>心屿 · 关于她</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="bg" aria-hidden="true"><div class="grain"></div></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 12 8a4.1 4.1 0 0 1 7.5 2.6C19.5 15.6 12 20 12 20z"/>
+            <path d="M12 11.4c.9-1.1 2.4-.8 2.4.6 0 1.2-2.4 2.6-2.4 2.6s-2.4-1.4-2.4-2.6c0-1.4 1.5-1.7 2.4-.6z" opacity=".7"/>
+          </svg>
+        </div>
+        <div>
+          <h1>心屿</h1>
+          <small>HER ARCHIVE</small>
+        </div>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="导航"></nav>
+
+      <div class="sidebar-foot">
+        <p><span class="privacy-dot"></span>只存本机 · 不上传</p>
+        <p class="tiny">Ctrl / ⌘ + K 搜索她的一切</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="heading">
+          <h2 id="viewTitle">总览</h2>
+          <p id="viewSub"></p>
+        </div>
+        <div class="top-actions">
+          <button class="search-pill" id="searchBtn" data-action="search-open" type="button" aria-label="搜索她的一切">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+            </svg>
+            <span>搜索她的一切</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <button class="icon-btn" id="themeBtn" data-action="theme-toggle" type="button" title="切换主题" aria-label="切换主题"></button>
+          <button class="primary-btn" id="addBtn" data-action="add-menu" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            记一笔
+          </button>
+          <button class="icon-btn" data-action="settings" type="button" title="设置" aria-label="设置">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot" hidden></div>
+
+  <div id="searchOverlay" class="search-overlay" hidden>
+    <div class="search-panel" role="dialog" aria-label="搜索">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+        </svg>
+        <input id="searchInput" type="text" placeholder="搜索她的爱好、性格、纪念日、回忆……" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+        <kbd>Esc</kbd>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  </script>
+</body>
+</html>
