@@ -684,10 +684,32 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .heading h2 { font-size: 25px; }
   .search-pill kbd { display: none; }
   .main { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+  .backdrop {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
   .modal {
-    max-height: calc(100vh - 32px);
-    max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    width: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 22px 18px calc(90px + env(safe-area-inset-bottom));
+    border-radius: 22px 22px 0 0;
+    overflow: visible;
+    overscroll-behavior: contain;
+  }
+  .modal.wide, .modal.small { width: 100%; }
+  .modal-head {
+    position: sticky; top: 0; z-index: 3;
+    margin: -22px -18px 14px;
+    padding: 16px 18px 12px;
+    background: var(--panel-solid);
+    border-bottom: 1px solid var(--line);
+    border-radius: 22px 22px 0 0;
   }
   .search-overlay { align-items: flex-start; padding: calc(10px + env(safe-area-inset-top)) 10px 10px; }
   .search-panel { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
