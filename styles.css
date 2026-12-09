@@ -687,7 +687,6 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .backdrop {
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
     padding: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
@@ -696,7 +695,7 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .modal {
     width: 100%;
     max-height: none;
-    margin: 0;
+    margin: auto 0 0;
     padding: 22px 18px calc(90px + env(safe-area-inset-bottom));
     border-radius: 22px 22px 0 0;
     overflow: visible;
