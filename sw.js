@@ -2,7 +2,7 @@
  * 只在通过 http(s) 访问时注册（file:// 直接打开时浏览器会自动跳过）。
  * 策略：核心文件预缓存，请求时缓存优先、后台静默更新；断网时回退到缓存的首页。
  */
-const CACHE = 'xinyu-v3';
+const CACHE = 'xinyu-v4';
 const CORE = [
   './index.html',
   './styles.css',

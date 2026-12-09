@@ -126,12 +126,39 @@ function load() {
 }
 function persist() {
   try {
+    state.meta = state.meta || {};
+    state.meta.savedAt = Date.now();
     localStorage.setItem(STORE_KEY, JSON.stringify(state));
     return true;
   } catch (e) {
     toast('保存失败：本地存储空间可能已满，先移除背景图或导出备份');
     return false;
   }
+}
+function storageProbe() {
+  try {
+    const k = '__xinyu_probe__';
+    localStorage.setItem(k, '1');
+    const ok = localStorage.getItem(k) === '1';
+    localStorage.removeItem(k);
+    return ok;
+  } catch (e) { return false; }
+}
+function savedAtText() {
+  const t = state.meta && state.meta.savedAt;
+  if (!t) return '还没有成功保存过';
+  const d = new Date(t);
+  return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日 ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function showStorageWarning() {
+  if (document.getElementById('storageWarn')) return;
+  const bar = document.createElement('div');
+  bar.id = 'storageWarn';
+  bar.className = 'storage-warn';
+  bar.setAttribute('role', 'alert');
+  bar.innerHTML = '⚠ 当前打开方式无法保存数据（浏览器禁用了本地存储）。请改用 Chrome 浏览器打开网址，或先导出备份；本次填写的内容关闭后可能会丢失。';
+  document.body.appendChild(bar);
+  document.body.classList.add('has-storage-warn');
 }
 let saveTimer = null;
 function save() {
@@ -926,7 +953,9 @@ function openSettings() {
         </div>
       </section>
       <section><h4>数据</h4>
-        <p class="hint">所有内容只保存在这个浏览器里（约 ${storageKB()} KB）。换设备或清理浏览器数据前，请先导出备份。</p>
+        <p class="hint">所有内容只保存在这个浏览器里（约 ${storageKB()} KB）。最近保存：${savedAtText()}。<br>
+        ${storageProbe() ? '当前浏览器可以正常保存数据。' : '<b style="color:var(--danger)">⚠ 当前浏览器禁止本地存储，数据无法保存！请改用 Chrome 打开网址。</b>'}
+        换设备或清理浏览器数据前，请先导出备份。</p>
         <div class="row">
           <button class="ghost-btn" data-action="export-json">导出备份</button>
           <button class="ghost-btn" data-action="export-md">导出 Markdown</button>
@@ -1299,6 +1328,7 @@ function init() {
   applyTheme();
   applyBackground();
   render();
+  if (!storageProbe()) showStorageWarning();
   const themeBtn = $('#themeBtn');
   if (themeBtn) themeBtn.innerHTML = icon(state.settings.theme === 'dawn' ? 'sun' : 'moon', 17);
   const searchInput = $('#searchInput');

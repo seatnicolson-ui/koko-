@@ -724,3 +724,13 @@ button, a, [role="button"] { -webkit-tap-highlight-color: transparent; }
   .top-actions .primary-btn { padding: 8px 12px; }
 }
 
+/* ---------- 存储告警 ---------- */
+.storage-warn {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 95;
+  padding: 10px 14px;
+  background: #7c2f2a; color: #fff;
+  font-size: 12px; line-height: 1.55; text-align: center;
+  box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .6);
+}
+.has-storage-warn .main { padding-top: 92px; }
+
